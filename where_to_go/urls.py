@@ -3,12 +3,13 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path
 
-from .views import index
+from .views import index, place_detail
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', index),
+    path('places/<int:place_id>/', place_detail, name='place_detail'),
 ]
 
 urlpatterns += static(
