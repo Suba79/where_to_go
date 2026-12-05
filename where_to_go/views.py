@@ -1,6 +1,6 @@
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, render
-from django.templatetags.static import static
+from django.urls import reverse
 
 from places.models import Place
 
@@ -19,7 +19,10 @@ def index(request):
             'properties': {
                 'title': place.title,
                 'placeId': place.pk,
-                'detailsUrl': static('places/roofs24.json'),
+                'detailsUrl': reverse(
+                    'place_detail',
+                    args=[place.pk],
+                ),
             },
         })
 
@@ -33,6 +36,7 @@ def index(request):
     }
 
     return render(request, 'index.html', context)
+
 
 def place_detail(request, place_id):
     place = get_object_or_404(Place, pk=place_id)
