@@ -15,3 +15,6 @@ media/
 # IDE
 .idea/
 .vscode/
+
+# Collected static files
+staticfiles/
