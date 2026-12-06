@@ -19,7 +19,10 @@ class Image(models.Model):
         related_name='images',
     )
     image = models.ImageField(upload_to='places/')
-    position = models.PositiveIntegerField(default=0)
+    position = models.PositiveIntegerField(
+    default=0,
+    db_index=True,
+)
 
     class Meta:
         ordering = ['position', 'pk']
