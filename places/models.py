@@ -1,10 +1,11 @@
 from django.db import models
+from tinymce.models import HTMLField
 
 
 class Place(models.Model):
     title = models.CharField(max_length=200)
     description_short = models.TextField(blank=True)
-    description_long = models.TextField(blank=True)
+    description_long = HTMLField(blank=True)
     lng = models.FloatField()
     lat = models.FloatField()
 
@@ -20,9 +21,9 @@ class Image(models.Model):
     )
     image = models.ImageField(upload_to='places/')
     position = models.PositiveIntegerField(
-    default=0,
-    db_index=True,
-)
+        default=0,
+        db_index=True,
+    )
 
     class Meta:
         ordering = ['position', 'pk']
