@@ -16,7 +16,7 @@
 
 ## Технологии
 
-Python, Django 5.2, SQLite, Django ORM, Leaflet, Vue.js, GeoJSON, Pillow, django-admin-sortable2, django-tinymce, python-dotenv.
+Python, Django 5.2, SQLite, Django ORM, Leaflet, Vue.js, GeoJSON, Pillow, django-admin-sortable2, django-tinymce, python-dotenv, Requests.
 
 ## Установка и запуск
 
@@ -136,6 +136,39 @@ python manage.py runserver
 
 Для проверки загрузите две собственные фотографии или изображения, которые разрешено использовать. Подробное описание можно форматировать кнопками редактора TinyMCE. Чтобы изменить порядок уже сохранённых фотографий, перетащите их в нужные позиции и снова нажмите **Save**.
 
+## Автоматическая загрузка локаций
+
+Для загрузки мест и фотографий используется команда:
+
+```bash
+python manage.py load_place "URL"
+```
+
+Готовые JSON-файлы доступны в
+[репозитории Devman](https://github.com/DevmanServices/where-to-go-places).
+
+Откройте нужный JSON-файл, нажмите Raw и скопируйте ссылку.
+
+Пример структуры JSON-файла:
+
+```json
+{
+    "title": "Воробьёвы горы",
+    "imgs": [
+        "https://example.com/photo.jpg"
+    ],
+    "description_short": "Смотровая площадка Москвы",
+    "description_long": "<p>Описание места</p>",
+    "coordinates": {
+        "lat": 55.710,
+        "lng": 37.543
+    }
+}
+```
+
+В примере используется условный адрес фотографии.
+Повторная загрузка места с фотографиями не создаёт дубликатов.
+
 ## API
 
 `GET /places/<id>/` возвращает подробную информацию о локации в формате JSON. Например:
@@ -171,7 +204,7 @@ python manage.py collectstatic --noinput
 ## Источники
 
 - [Готовый фронтенд Devman](https://github.com/DevmanServices/where-to-go-frontend).
-- [Учебный набор данных о местах](https://github.com/devmanorg/where-to-go-places) — источник примера локации и координат. Тестовые JSON-файлы больше не используются в приложении; данные добавляются через административную панель.
+- [Учебный набор данных о местах](https://github.com/DevmanServices/where-to-go-places) — источник данных для автоматической загрузки локаций и фотографий через команду `load_place`. Места также можно добавлять вручную через административную панель.
 
 ## Цель проекта
 
