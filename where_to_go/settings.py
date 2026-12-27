@@ -1,24 +1,20 @@
-import os
 from pathlib import Path
-from dotenv import load_dotenv
+
+from environs import Env
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-load_dotenv(BASE_DIR / '.env')
+env = Env()
+env.read_env(str(BASE_DIR / '.env'), recurse=False)
 
+SECRET_KEY = env.str('SECRET_KEY')
 
+DEBUG = env.bool('DEBUG', default=False)
 
-SECRET_KEY = os.environ['SECRET_KEY']
-
-
-DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
-
-ALLOWED_HOSTS = os.getenv(
+ALLOWED_HOSTS = env.list(
     'ALLOWED_HOSTS',
-    'localhost,127.0.0.1',
-).split(',')
-
-
+    default=['localhost', '127.0.0.1'],
+)
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -61,19 +57,12 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'where_to_go.wsgi.application'
 
-
-
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / os.getenv(
-            'DATABASE_PATH',
-            'db.sqlite3',
-        ),
+        'NAME': BASE_DIR / env.str('DATABASE_PATH', 'db.sqlite3'),
     }
 }
-
-
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -90,8 +79,6 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
-
 LANGUAGE_CODE = 'en-us'
 
 TIME_ZONE = 'UTC'
@@ -100,24 +87,16 @@ USE_I18N = True
 
 USE_TZ = True
 
-
-
 STATIC_URL = '/static/'
 
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
 
-STATIC_ROOT = BASE_DIR / os.getenv(
-    'STATIC_ROOT',
-    'staticfiles',
-)
+STATIC_ROOT = BASE_DIR / env.str('STATIC_ROOT', 'staticfiles')
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-MEDIA_ROOT = BASE_DIR / os.getenv(
-    'MEDIA_ROOT',
-    'media',
-)
+MEDIA_ROOT = BASE_DIR / env.str('MEDIA_ROOT', 'media')
 
 MEDIA_URL = '/media/'

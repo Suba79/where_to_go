@@ -16,7 +16,7 @@
 
 ## Технологии
 
-Python, Django 5.2, SQLite, Django ORM, Leaflet, Vue.js, GeoJSON, Pillow, django-admin-sortable2, django-tinymce, python-dotenv, Requests.
+Python, Django 5.2, SQLite, Django ORM, Leaflet, Vue.js, GeoJSON, Pillow, django-admin-sortable2, django-tinymce, environs, Requests.
 
 ## Установка и запуск
 
