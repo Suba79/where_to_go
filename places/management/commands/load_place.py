@@ -21,9 +21,9 @@ class Command(BaseCommand):
         try:
             response = requests.get(url, timeout=30)
             response.raise_for_status()
-            place_data = response.json()
+            place_payload = response.json()
 
-            title = place_data['title']
+            title = place_payload['title']
 
             if Place.objects.filter(
                 title=title,
@@ -35,15 +35,15 @@ class Command(BaseCommand):
                 return
 
             defaults = {
-                'short_description': place_data['description_short'],
-                'long_description': place_data['description_long'],
-                'lng': float(place_data['coordinates']['lng']),
-                'lat': float(place_data['coordinates']['lat']),
+                'short_description': place_payload['description_short'],
+                'long_description': place_payload['description_long'],
+                'lng': float(place_payload['coordinates']['lng']),
+                'lat': float(place_payload['coordinates']['lat']),
             }
 
             downloaded_images = []
 
-            for image_url in place_data['imgs']:
+            for image_url in place_payload['imgs']:
                 image_response = requests.get(
                     image_url,
                     timeout=30,

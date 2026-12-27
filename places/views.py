@@ -40,9 +40,9 @@ def index(request):
 
 def place_detail(request, place_id):
     place = get_object_or_404(
-    Place.objects.prefetch_related('images'),
-    pk=place_id,
-)
+        Place.objects.prefetch_related('images'),
+        pk=place_id,
+    )
 
     place_details = {
         'title': place.title,
