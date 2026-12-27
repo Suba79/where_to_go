@@ -1,3 +1,61 @@
-from django.shortcuts import render
+﻿from django.http import JsonResponse
+from django.shortcuts import get_object_or_404, render
+from django.urls import reverse
 
-# Create your views here.
+from places.models import Place
+
+
+def index(request):
+    places = Place.objects.all()
+    features = []
+
+    for place in places:
+        features.append({
+            'type': 'Feature',
+            'geometry': {
+                'type': 'Point',
+                'coordinates': [place.lng, place.lat],
+            },
+            'properties': {
+                'title': place.title,
+                'placeId': place.pk,
+                'detailsUrl': reverse(
+                    'place_detail',
+                    args=[place.pk],
+                ),
+            },
+        })
+
+    places_geojson = {
+        'type': 'FeatureCollection',
+        'features': features,
+    }
+
+    context = {
+        'places_geojson': places_geojson,
+    }
+
+    return render(request, 'index.html', context)
+
+
+def place_detail(request, place_id):
+    place = get_object_or_404(Place, pk=place_id)
+
+    place_details = {
+        'title': place.title,
+        'imgs': [image.image.url for image in place.images.all()],
+        'description_short': place.description_short,
+        'description_long': place.description_long,
+        'coordinates': {
+            'lat': place.lat,
+            'lng': place.lng,
+        },
+    }
+
+    return JsonResponse(
+        place_details,
+        json_dumps_params={
+            'ensure_ascii': False,
+            'indent': 4,
+        },
+    )
