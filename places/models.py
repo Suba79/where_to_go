@@ -8,11 +8,11 @@ class Place(models.Model):
         max_length=200,
         unique=True,
     )
-    description_short = models.TextField(
+    short_description = models.TextField(
         verbose_name='Краткое описание',
         blank=True,
     )
-    description_long = HTMLField(
+    long_description = HTMLField(
         verbose_name='Подробное описание',
         blank=True,
     )
