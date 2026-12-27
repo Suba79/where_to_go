@@ -16,7 +16,7 @@ class ImageInline(SortableStackedInline):
         if obj.image:
             return format_html(
                 '<img src="{}" style="max-height: 200px; '
-                'max-width: 100%; width: auto; height: auto;">',
+                'max-width: 300px; width: auto; height: auto;">',
                 obj.image.url,
             )
         return '—'
